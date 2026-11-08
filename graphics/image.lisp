@@ -421,12 +421,8 @@ void main(){ vec4 color = texture(image, (uv/uv_scale)+uv_offset); out_color = v
       (gl:stencil-func (record-saved-stencil-func state)
                        (record-saved-stencil-ref state)
                        (record-saved-stencil-mask state))
-      ;; read-pixels already answers a fresh simple (unsigned-byte 8) vector
-      ;; (cl-opengl framebuffer.lisp: read-pixels), so darwin holds it as it is
-      (let* ((data #+darwin pixels
-                   #-darwin (replace (make-array (* w h 4)
-                                                 :element-type '(unsigned-byte 8))
-                                     pixels))
+      ;; cl-opengl framebuffer.lisp: read-pixels returns a fresh UB8 vector.
+      (let* ((data pixels)
              (picture (make-picture
                        :image (org.shirakumo.fraf.imagine::make-image*
                                data :unsigned-byte :rgba w h 1 :bottom-left)
